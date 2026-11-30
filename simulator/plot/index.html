@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070708" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Plot plan" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Ciowayan plot planner</title>
+  </head>
+  <body>
+    <div id="map" aria-label="Map of the Ciowayan parcels"></div>
+
+    <div id="tools" class="glass-col">
+      <button class="fab" id="fit" title="Show the Ciowayan parcels" aria-label="Show the Ciowayan parcels">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+      </button>
+      <button class="fab" id="locate" title="Where am I" aria-label="Where am I" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg>
+      </button>
+      <button class="fab" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+      </button>
+      <button class="fab big" id="go3d" title="See the plan in 3D" aria-label="See the plan in 3D">3D</button>
+    </div>
+
+    <div id="drawhint" class="glass" hidden>
+      <span id="drawtext"></span>
+      <button id="drawdone" class="chip on">Done</button>
+      <button id="drawcancel" class="chip">Cancel</button>
+    </div>
+
+    <aside id="panel" class="glass" data-open="true">
+      <button id="grip" aria-label="Show or hide the panel"><span></span></button>
+      <div class="head">
+        <div class="title">
+          <b>Ciowayan plot</b>
+          <small id="version"></small>
+        </div>
+        <select id="planSel" aria-label="Plan"></select>
+        <button class="icon" id="planMenuBtn" aria-label="Plan menu" aria-haspopup="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>
+        </button>
+        <div id="planMenu" class="menu glass" hidden>
+          <button data-act="new">New empty plan</button>
+          <button data-act="dup">Copy this plan</button>
+          <button data-act="rename">Rename</button>
+          <button data-act="delete">Delete this plan</button>
+          <hr />
+          <button data-act="export-geo">Download this plan (GeoJSON)</button>
+          <button data-act="export-all">Download all plans (backup)</button>
+          <button data-act="import">Open a plan file…</button>
+          <hr />
+          <a class="menu-link" href="../">All sim viewers</a>
+        </div>
+        <input type="file" id="importFile" accept=".json,.geojson,application/json" hidden />
+      </div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="add" aria-selected="true">Add</button>
+        <button role="tab" data-tab="list">Plan</button>
+        <button role="tab" data-tab="map">Map</button>
+        <button role="tab" data-tab="info">Land</button>
+      </nav>
+      <div class="body">
+        <section data-pane="add">
+          <div class="row users-row">
+            <span class="lbl">For</span>
+            <div id="userPick" class="chips"></div>
+          </div>
+          <div id="catalog"></div>
+          <p class="hint">Buildings and points appear in the middle of the map; drag them into place. Areas and lines: tap the map at each corner, then Done.</p>
+        </section>
+
+        <section data-pane="item" hidden>
+          <div class="item-head">
+            <button class="icon" id="itemBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <span class="swatch" id="itemSwatch"></span>
+            <b id="itemKind"></b>
+          </div>
+          <label class="field"><span>Name</span><input id="itemName" placeholder="(optional)" /></label>
+          <div class="field"><span>For</span><div id="itemUser" class="chips"></div></div>
+          <label class="field"><span>Type</span><select id="itemKindSel"></select></label>
+          <div id="rectFields">
+            <div class="two">
+              <label class="field"><span>Length (m)</span><input id="itemL" type="number" step="0.1" min="0.5" inputmode="decimal" /></label>
+              <label class="field"><span>Width (m)</span><input id="itemW" type="number" step="0.1" min="0.5" inputmode="decimal" /></label>
+            </div>
+            <label class="field"><span>Turn <output id="itemBearingOut"></output></span>
+              <div class="turn">
+                <button class="chip" data-turn="-15">−15°</button>
+                <input id="itemBearing" type="range" min="0" max="179" step="1" />
+                <button class="chip" data-turn="15">+15°</button>
+              </div>
+            </label>
+          </div>
+          <label class="field" id="radiusField"><span>Radius (m)</span><input id="itemR" type="number" step="0.5" min="0.5" inputmode="decimal" /></label>
+          <label class="field"><span>Note</span><textarea id="itemNote" rows="2" placeholder="(optional)"></textarea></label>
+          <div id="itemReport"></div>
+          <div class="actions">
+            <button class="chip" id="itemDup">Copy</button>
+            <button class="chip" id="itemFront">Bring to front</button>
+            <button class="chip danger" id="itemDel">Delete</button>
+          </div>
+        </section>
+
+        <section data-pane="list" hidden>
+          <div id="totals"></div>
+          <div id="itemList"></div>
+          <div class="users-edit">
+            <h3>People</h3>
+            <div id="userEdit"></div>
+            <button class="chip" id="userAdd">+ Add a person</button>
+          </div>
+        </section>
+
+        <section data-pane="map" hidden>
+          <h3>Background</h3>
+          <div id="baseSel" class="chips wrap"></div>
+          <label class="field"><span>Photo strength <output id="opOut"></output></span><input id="opacity" type="range" min="0" max="100" step="5" /></label>
+          <p class="hint" id="photoNote"></p>
+          <h3>Show</h3>
+          <label class="check"><input type="checkbox" id="showParcels" /> Parcel outlines and numbers</label>
+          <label class="check"><input type="checkbox" id="showContext" /> Other parcels around</label>
+          <label class="check"><input type="checkbox" id="showContours" /> Slope lines every <select id="contourStep"><option value="2">2 m</option><option value="5">5 m</option><option value="10">10 m</option></select></label>
+          <label class="check"><input type="checkbox" id="showLabels" /> Names on the plan</label>
+          <label class="check"><input type="checkbox" id="byUser" /> Colour by person instead of by type</label>
+          <h3>Compare</h3>
+          <label class="field"><span>Show another plan faintly</span><select id="ghostSel"></select></label>
+          <p class="hint">Tap the ground anywhere to read its height and slope.</p>
+        </section>
+
+        <section data-pane="info" hidden>
+          <div id="legend"></div>
+          <div id="parcelTable"></div>
+          <div class="notes">
+            <h3>About the data</h3>
+            <p>Parcel outlines come from the 2022 slope-land cadastre (BigGIS 111年度山坡地地籍圖), rebuilt from map tiles. They are not a survey: on the photo they can be off by a few metres. Current registry status has not been checked; see <a href="https://github.com/benaxiong/ciawolan/tree/master/docs/ciowayan-plot" target="_blank" rel="noopener">docs/ciowayan-plot</a> for sources, legal notes and how to verify.</p>
+            <p>The warnings are reminders from that 2022 data, not legal advice.</p>
+            <p id="terrainNote"></p>
+            <p>Plans are kept in this browser only. Download a backup from the ⋯ menu to keep them safe or move them to another device.</p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    <div id="view3d" hidden>
+      <canvas id="c3d"></canvas>
+      <div class="v3-top">
+        <button class="round" id="close3d" aria-label="Back to the map">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg> Map
+        </button>
+        <div class="v3-ctl glass">
+          <label>Height ×<output id="exOut">1</output> <input id="exag" type="range" min="1" max="3" step="0.5" value="1" /></label>
+          <button class="chip" id="photo3d" aria-pressed="true">Photo</button>
+        </div>
+      </div>
+      <p class="v3-note" id="note3d"></p>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

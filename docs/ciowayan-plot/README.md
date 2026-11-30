@@ -60,3 +60,6 @@ Render the focused GeoJSON or the optional context file; color by `legal_flag` f
 All 15 parcels are zoned 風景區 in the snapshot. Parcel 27 is classified 丙種建築用地; the other 14 are 農牧用地. State ownership (中華民國), managing authority (國軍退除役官兵輔導委員會臺東農場), and entrusted management by a community association are distinct.
 
 For precise areas reported in the Control Yuan investigation (19,562.82 m² for 27/28/36) and legal interpretation, see [legal-context.md](legal-context.md). The rounded snapshot subtotal is 19,562 m².
+## Plot planner
+
+These files feed the planner at https://benaxiong.github.io/ciawolan/sim/plot/ (code in `simulator/plot/` and `simulator/src/plot/`). It reads the two GeoJSON files directly, so updating them updates the site. Core = `ciowayan_scope: core_disputed`; "maybe later" = other `farm_managed` parcels (26, 38). Slope lines come from `simulator/src/plot/terrain.json`, made by `scripts/plot_terrain.py`.

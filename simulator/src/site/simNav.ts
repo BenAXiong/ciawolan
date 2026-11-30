@@ -8,10 +8,11 @@ const LINKS = [
   { id: "hut", label: "Hut", href: "../hut/" },
   { id: "raft", label: "Raft", href: "../raft/" },
   { id: "sup", label: "SUP", href: "../sup/" },
+  { id: "plot", label: "Plot", href: "../plot/" },
   { id: "models", label: "Models ↗", href: "../../models/" },
 ] as const;
 
-export function mountSimNav(current: "hut" | "raft" | "sup"): void {
+export function mountSimNav(current: "hut" | "raft" | "sup" | "plot"): void {
   if (new URLSearchParams(location.search).has("still")) return;
   const nav = document.createElement("nav");
   nav.id = "sim-nav";

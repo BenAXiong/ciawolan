@@ -1,12 +1,12 @@
 # Publishes the house phone viewer (site root), the public models site (/models/) and the experiment
-# viewers (/sim/hut/, /sim/raft/, /sim/sup/; old /desktop/, /raft/, /sup/ redirect) to GitHub Pages on every push to master.
+# viewers (/sim/hut/, /sim/raft/, /sim/sup/, /sim/plot/; old /desktop/, /raft/, /sup/ redirect) to GitHub Pages on every push to master.
 # One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
 name: Pages
 
 on:
   push:
     branches: [master]
-    paths: ["simulator/**", "designs/**", ".github/workflows/pages.yml"]
+    paths: ["simulator/**", "designs/**", "docs/ciowayan-plot/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
