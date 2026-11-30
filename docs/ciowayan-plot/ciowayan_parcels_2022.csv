@@ -1,0 +1,16 @@
+index,地段名,地號,段號,公私別,管理機關,登記面積,土地使用分區,土地使用編定,利用現況,登記日期,地段代碼,段代碼(9碼),farm_managed,captured_geometry_area_m2,geometry_to_registered_area_ratio,source_year,legal_flag,ciowayan_scope,current_status_verified
+0,藍寶段,24,VB016100240000,公,財政部國有財產署,7827,風景區,農牧用地,什木,880520,VB0161,V070161,False,7826.4,1.0,2022,no_specific_case_identified,adjacent_context,False
+1,藍寶段,26,VB016100260000,公,國軍退除役官兵輔導委員會臺東農場,34060,風景區,農牧用地,甘蔗,871015,VB0161,V070161,True,34059.1,1.0,2022,entrusted_2023_gazette,adjacent_context,False
+2,藍寶段,27,VB016100270000,公,國軍退除役官兵輔導委員會臺東農場,4650,風景區,丙種建築用地,其他,871015,VB0161,V070161,True,4650.0,1.0,2022,reported_dispute_2024,core_disputed,False
+3,藍寶段,28,VB016100280000,公,國軍退除役官兵輔導委員會臺東農場,4220,風景區,農牧用地,草生地,871015,VB0161,V070161,True,4219.2,1.0,2022,reported_dispute_2024,core_disputed,False
+4,藍寶段,35-1,VB016100350001,私,,3005,風景區,農牧用地,水稻,1060314,VB0161,V070161,False,3007.2,1.001,2022,no_specific_case_identified,adjacent_context,False
+5,藍寶段,36,VB016100360000,公,國軍退除役官兵輔導委員會臺東農場,10692,風景區,農牧用地,甘蔗,1001219,VB0161,V070161,True,10695.8,1.0,2022,reported_dispute_2024,core_disputed,False
+6,藍寶段,38,VB016100380000,公,國軍退除役官兵輔導委員會臺東農場,14830,風景區,農牧用地,甘蔗,871015,VB0161,V070161,True,14835.0,1.0,2022,no_specific_case_identified,adjacent_context,False
+7,藍寶段,39,VB016100390000,私,,3125,風景區,農牧用地,,1101118,VB0161,V070161,False,3124.7,1.0,2022,no_specific_case_identified,adjacent_context,False
+8,藍寶段,39-1,VB016100390001,私,,3180,風景區,農牧用地,,1090120,VB0161,V070161,False,3182.8,1.001,2022,no_specific_case_identified,adjacent_context,False
+9,藍寶段,39-2,VB016100390002,私,,3180,風景區,農牧用地,,1090120,VB0161,V070161,False,3179.5,1.0,2022,no_specific_case_identified,adjacent_context,False
+10,藍寶段,39-3,VB016100390003,私,,3125,風景區,農牧用地,,1101118,VB0161,V070161,False,3124.3,1.0,2022,no_specific_case_identified,adjacent_context,False
+11,藍寶段,40,VB016100400000,私,,390,風景區,農牧用地,,871015,VB0161,V070161,False,390.1,1.0,2022,no_specific_case_identified,adjacent_context,False
+12,藍寶段,41,VB016100410000,公,財政部國有財產署,729,風景區,農牧用地,草生地,880520,VB0161,V070161,False,727.0,0.997,2022,no_specific_case_identified,adjacent_context,False
+13,藍寶段,42,VB016100420000,私,,1939,風景區,農牧用地,,871015,VB0161,V070161,False,1938.7,1.0,2022,no_specific_case_identified,adjacent_context,False
+14,藍寶段,52-2,VB016100520002,私,,2053,風景區,農牧用地,水稻,1060314,VB0161,V070161,False,2051.2,0.999,2022,no_specific_case_identified,adjacent_context,False
